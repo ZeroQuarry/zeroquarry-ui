@@ -97,6 +97,7 @@ the build if a component hard-codes a colour or references an undefined token.
 | Form layout | `.zq-form` | `--wide --inline`; `.zq-form-grid` (`__full`), `.zq-form-actions` (`--end`, `__note`) |
 | Field | `.zq-field` | `__label __optional __hint __error __row`, `--check`; `.zq-check-group` (`--inline`) |
 | Fieldset | `.zq-fieldset` | `__legend __desc` |
+| Layout | `.zq-stack`, `.zq-cluster` | `--sm --lg` (stack) — the container owns spacing; components carry no outer margin |
 | Table | `.zq-table` | `--compact`, `__num __select __actions` (wrap in `.zq-table-wrap`) |
 | Tabs | `.zq-tabs` | `--pills`, `.zq-tab` (driven by `aria-selected`) |
 | Pager | `.zq-pager` | `__summary __pages __link __gap` |

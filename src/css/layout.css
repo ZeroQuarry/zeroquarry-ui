@@ -1,0 +1,22 @@
+/* Layout — spacing between blocks, so pages never reach for inline
+   margins. Components carry no outer margin; the container decides.
+
+   .zq-stack           vertical rhythm between its children (cards,
+                       notices, forms, tables); --sm / --lg step it
+   .zq-cluster         a wrapping horizontal group (chips, buttons) */
+
+.zq-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zq-space-5);
+}
+.zq-stack > * { margin-top: 0; margin-bottom: 0; }
+.zq-stack--sm { gap: var(--zq-space-3); }
+.zq-stack--lg { gap: var(--zq-space-8); }
+
+.zq-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zq-space-2);
+}
