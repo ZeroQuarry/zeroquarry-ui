@@ -1,5 +1,13 @@
 /* Page header — one primitive to replace the per-page <h1> layouts.
-   Parts: __titles __title __subtitle __meta __actions
+   Parts: __back __titles __title __badges __subtitle __meta __actions
+
+   __back     "up one level" link above the title (an <a>); the arrow is
+              drawn here, never authored in markup
+   __badges   status chips beside the title (zq-badge)
+
+   A header directly followed by a section nav (.zq-tabs) drops its own
+   rule: the tab strip's border is the divider, so the two never stack
+   two lines.
    NOTE: media queries cannot read custom properties, so the 560px here is
    the literal of --zq-breakpoint-sm. Keep the two in sync. */
 
@@ -15,7 +23,8 @@
 .zq-page-header__titles { min-width: 0; }
 .zq-page-header__title {
   margin: 0;
-  font-size: var(--zq-font-size-6);
+  font-size: var(--zq-font-size-8);
+  line-height: var(--zq-font-leading-tight);
   font-weight: var(--zq-font-weight-semibold);
   letter-spacing: var(--zq-font-tracking-tight);
   color: var(--zq-color-text-heading);
@@ -33,6 +42,29 @@
   font-family: var(--zq-font-family-mono);
   font-size: var(--zq-font-size-1);
   color: var(--zq-color-text-muted);
+}
+.zq-page-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zq-space-1);
+  margin-bottom: var(--zq-space-2);
+  font-size: var(--zq-font-size-2);
+  color: var(--zq-color-text-muted);
+  text-decoration: none;
+}
+.zq-page-header__back::before { content: "\2190"; }
+.zq-page-header__back:hover { color: var(--zq-color-text-base); text-decoration: none; }
+.zq-page-header__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zq-space-2) var(--zq-space-3);
+}
+.zq-page-header__badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--zq-space-2); }
+.zq-page-header:has(+ .zq-tabs) {
+  padding-bottom: 0;
+  margin-bottom: var(--zq-space-3);
+  border-bottom: 0;
 }
 .zq-page-header__actions { display: flex; align-items: center; gap: var(--zq-space-2); flex: none; }
 

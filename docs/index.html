@@ -131,6 +131,81 @@
         </div>
       </header>
     </div>
+
+    <div class="group-title">page header — back link, badges, followed by a section nav</div>
+    <div class="demo demo--stack">
+      <div>
+        <header class="zq-page-header">
+          <div class="zq-page-header__titles">
+            <a class="zq-page-header__back" href="#components">Integrations</a>
+            <div class="zq-page-header__heading">
+              <h1 class="zq-page-header__title">Slack notifications</h1>
+              <span class="zq-page-header__badges"><span class="zq-badge zq-badge--neutral">Not set up</span></span>
+            </div>
+          </div>
+        </header>
+        <nav class="zq-tabs" aria-label="Account sections">
+          <a class="zq-tab" href="#components">Overview</a>
+          <a class="zq-tab" href="#components" aria-current="page">Integrations</a>
+          <a class="zq-tab" href="#components">API keys</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="group-title">form — field, optional marker, hint, error, grid, fieldset, actions</div>
+    <div class="demo demo--stack">
+      <form class="zq-form" onsubmit="return false">
+        <fieldset class="zq-fieldset">
+          <legend class="zq-fieldset__legend">Connection</legend>
+          <p class="zq-fieldset__desc">Where ZeroQuarry sends scan summaries.</p>
+          <div class="zq-field">
+            <label class="zq-field__label" for="demo-webhook">Webhook URL</label>
+            <input class="zq-input" id="demo-webhook" type="url" placeholder="https://hooks.slack.com/services/…" aria-describedby="demo-webhook-hint">
+            <p class="zq-field__hint" id="demo-webhook-hint">Create an Incoming Webhook in your workspace and paste it here.</p>
+          </div>
+          <div class="zq-form-grid">
+            <div class="zq-field">
+              <label class="zq-field__label" for="demo-channel">Channel label <span class="zq-field__optional">Optional</span></label>
+              <input class="zq-input" id="demo-channel" type="text" placeholder="#security">
+            </div>
+            <div class="zq-field">
+              <label class="zq-field__label" for="demo-sev">Minimum severity</label>
+              <select class="zq-select" id="demo-sev"><option>High</option><option>Medium</option></select>
+            </div>
+          </div>
+          <div class="zq-field">
+            <label class="zq-field__label" for="demo-token">API token</label>
+            <input class="zq-input" id="demo-token" type="password" value="short" aria-describedby="demo-token-error" aria-invalid="true">
+            <p class="zq-field__error" id="demo-token-error">Tokens are at least 32 characters.</p>
+          </div>
+        </fieldset>
+        <fieldset class="zq-fieldset">
+          <legend class="zq-fieldset__legend">Notify on</legend>
+          <div class="zq-check-group">
+            <div class="zq-field zq-field--check">
+              <input type="checkbox" id="demo-done" checked aria-describedby="demo-done-hint">
+              <label class="zq-field__label" for="demo-done">Scan completed</label>
+              <p class="zq-field__hint" id="demo-done-hint">One message per scan, with severity counts.</p>
+            </div>
+            <div class="zq-field zq-field--check">
+              <input type="checkbox" id="demo-fail">
+              <label class="zq-field__label" for="demo-fail">Scan failed</label>
+            </div>
+          </div>
+        </fieldset>
+        <div class="zq-form-actions">
+          <button class="zq-btn zq-btn--primary" type="submit">Save</button>
+          <button class="zq-btn zq-btn--ghost" type="button">Cancel</button>
+        </div>
+      </form>
+      <form class="zq-form zq-form--inline" onsubmit="return false">
+        <div class="zq-field">
+          <label class="zq-field__label" for="demo-keyname">Key name</label>
+          <input class="zq-input" id="demo-keyname" type="text" placeholder="e.g. my-ci-job">
+        </div>
+        <div class="zq-form-actions"><button class="zq-btn" type="submit">Create key</button></div>
+      </form>
+    </div>
   </section>
 
 

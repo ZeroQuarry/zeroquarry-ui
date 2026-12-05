@@ -55,3 +55,151 @@
   align-items: center;
   gap: var(--zq-space-2);
 }
+
+/* ---- Form layout -------------------------------------------------
+   One way to lay out a form, so every settings page reads the same:
+
+     .zq-form            vertical stack of fields, fieldsets and actions;
+                         capped at a readable measure (--wide lifts it)
+     .zq-form--inline    one row: a field or two and a button (add-tag,
+                         create-key, filters); wraps on narrow screens
+     .zq-form-grid       2-up (auto-fit) grid of fields inside a form
+     .zq-field           label + control + hint + error, in that order
+       __label           the visible label (a <label for=…>)
+       __optional        "Optional" marker inside the label — never
+                         hand-write "(optional)" in the label text
+       __hint            help text under the control
+       __error           validation message under the control
+     .zq-field--check    a checkbox / radio row: control first, label
+                         beside it, hint under the label
+     .zq-fieldset        a titled group of fields (replaces the browser's
+                         default boxed <fieldset>); __legend __desc
+     .zq-form-actions    the button row that ends a form: primary first,
+                         left-aligned; --end right-aligns (wizards) */
+
+.zq-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zq-space-5);
+  max-width: 40rem;
+}
+.zq-form--wide { max-width: none; }
+.zq-form > * { margin-top: 0; margin-bottom: 0; }
+
+.zq-form--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--zq-space-3);
+}
+.zq-form--inline .zq-field { flex: 1 1 14rem; min-width: 0; }
+.zq-form--inline .zq-field--check { flex: 0 0 auto; }
+.zq-form--inline .zq-form-actions { padding-top: 0; }
+
+.zq-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--zq-space-5) var(--zq-space-4);
+  align-items: start;
+}
+.zq-form-grid__full { grid-column: 1 / -1; }
+
+.zq-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zq-space-2);
+  min-width: 0;
+  margin: 0;
+}
+.zq-field__label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--zq-space-2);
+  font-size: var(--zq-font-size-3);
+  font-weight: var(--zq-font-weight-medium);
+  color: var(--zq-color-text-heading);
+}
+.zq-field__optional {
+  font-size: var(--zq-font-size-1);
+  font-weight: var(--zq-font-weight-regular);
+  color: var(--zq-color-text-muted);
+}
+.zq-field__hint,
+.zq-field__error {
+  margin: 0;
+  font-size: var(--zq-font-size-2);
+  line-height: var(--zq-font-leading-snug);
+}
+.zq-field__hint { color: var(--zq-color-text-muted); }
+.zq-field__error { color: var(--zq-color-status-danger); }
+.zq-field__error[hidden] { display: none; }
+.zq-field:has(.zq-field__error:not([hidden])) :is(.zq-input, .zq-select, .zq-textarea) {
+  border-color: var(--zq-color-status-danger);
+}
+/* A control row inside a field: the input plus an inline button. */
+.zq-field__row {
+  display: flex;
+  align-items: center;
+  gap: var(--zq-space-2);
+}
+.zq-field__row > :is(.zq-input, .zq-select) { flex: 1 1 auto; min-width: 0; }
+
+.zq-field--check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--zq-space-2);
+  row-gap: var(--zq-space-1);
+  align-items: start;
+}
+.zq-field--check > input { margin: 0.2em 0 0; }
+.zq-field--check .zq-field__label { font-weight: var(--zq-font-weight-regular); color: var(--zq-color-text-base); }
+.zq-field--check .zq-field__hint { grid-column: 2; }
+
+/* A group of check fields (several checkboxes or a radio set). */
+.zq-check-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zq-space-3);
+}
+.zq-check-group--inline { flex-direction: row; flex-wrap: wrap; gap: var(--zq-space-2) var(--zq-space-5); }
+
+.zq-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zq-space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--zq-space-5) 0 0;
+  border: 0;
+  border-top: var(--zq-border-width-hairline) solid var(--zq-color-border-subtle);
+}
+.zq-fieldset:first-child { padding-top: 0; border-top: 0; }
+/* <legend> ignores flex layout and padding quirks unless floated. */
+.zq-fieldset__legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  font-size: var(--zq-font-size-4);
+  font-weight: var(--zq-font-weight-semibold);
+  color: var(--zq-color-text-heading);
+}
+.zq-fieldset__legend + * { clear: both; }
+.zq-fieldset__desc {
+  margin: calc(var(--zq-space-2) * -1) 0 0;
+  font-size: var(--zq-font-size-2);
+  color: var(--zq-color-text-muted);
+}
+
+.zq-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zq-space-2);
+  margin: 0;
+}
+.zq-form-actions--end { justify-content: flex-end; }
+.zq-form-actions__note {
+  font-size: var(--zq-font-size-2);
+  color: var(--zq-color-text-muted);
+}
