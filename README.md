@@ -95,10 +95,11 @@ the build if a component hard-codes a colour or references an undefined token.
 | Notice | `.zq-notice` | `--info --success --warning --danger`, `__icon __content __title __body __actions` |
 | Page header | `.zq-page-header` | `__back __titles __heading __title __badges __subtitle __meta __actions`; drops its rule when followed by `.zq-tabs` |
 | Form layout | `.zq-form` | `--wide --inline`; `.zq-form-grid` (`__full`), `.zq-form-actions` (`--end`, `__note`) |
+| Controls | `.zq-input`, `.zq-select`, `.zq-textarea` | `.zq-textarea--prose` (sans, for plain-language text; the default is mono for code/templates), `.zq-input--sm` / `.zq-select--sm` (inline size matching `.zq-btn--sm`, for table rows) |
 | Field | `.zq-field` | `__label __optional __hint __error __row`, `--check`; `.zq-check-group` (`--inline`) |
 | Fieldset | `.zq-fieldset` | `__legend __desc` |
 | Layout | `.zq-stack`, `.zq-cluster` | `--sm --lg` (stack) — the container owns spacing; components carry no outer margin |
-| Table | `.zq-table` | `--compact`, `__num __select __actions` (wrap in `.zq-table-wrap`) |
+| Table | `.zq-table` | `--compact`, `__num __select __actions` (wrap in `.zq-table-wrap`; a wrap placed directly in a `.zq-card` drops its own frame) |
 | Tabs | `.zq-tabs` | `--pills`, `.zq-tab` (driven by `aria-selected`) |
 | Pager | `.zq-pager` | `__summary __pages __link __gap` |
 | States | `.zq-empty`, `.zq-loading`, `.zq-error` | `__icon __title __body __actions`, `.zq-spinner` |

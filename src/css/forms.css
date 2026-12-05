@@ -23,6 +23,18 @@
   min-height: 6em;
   resize: vertical;
 }
+.zq-textarea--prose {
+  font-family: inherit;
+  font-size: var(--zq-font-size-3);
+}
+/* --sm: matches .zq-btn--sm, for controls inside table rows and toolbars. */
+.zq-input--sm,
+.zq-select--sm {
+  display: inline-block;
+  width: auto;
+  padding: var(--zq-space-1) var(--zq-space-2);
+  font-size: var(--zq-font-size-2);
+}
 .zq-input:focus-visible,
 .zq-select:focus-visible,
 .zq-textarea:focus-visible {
