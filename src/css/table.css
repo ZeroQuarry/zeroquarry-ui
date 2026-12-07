@@ -1,11 +1,17 @@
 /* Table — the shared data table. Wrap in .zq-table-wrap for horizontal scroll.
-   Modifiers: --compact  Parts: __num __select __actions */
+   Modifiers: --compact  Parts: __num __select __actions
+   Placed directly in a .zq-card (after its header), the wrap drops its own frame. */
 
 .zq-table-wrap {
   overflow-x: auto;
   border: var(--zq-border-width-hairline) solid var(--zq-color-border-base);
   border-radius: var(--zq-radius-lg);
   background: var(--zq-color-bg-surface);
+}
+/* A table that is a card's whole body sits flush: the card draws the frame. */
+.zq-card > .zq-table-wrap {
+  border: 0;
+  border-radius: 0 0 var(--zq-radius-lg) var(--zq-radius-lg);
 }
 .zq-table { width: 100%; border-collapse: collapse; font-size: var(--zq-font-size-3); color: var(--zq-color-text-base); }
 .zq-table th,
